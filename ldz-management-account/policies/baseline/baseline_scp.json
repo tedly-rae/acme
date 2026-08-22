@@ -1,0 +1,180 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Deny",
+            "Action": [
+                "guardduty:AcceptInvitation",
+                "guardduty:ArchiveFindings",
+                "guardduty:CreateDetector",
+                "guardduty:CreateFilter",
+                "guardduty:CreateIPSet",
+                "guardduty:CreateMembers",
+                "guardduty:CreatePublishingDestination",
+                "guardduty:CreateSampleFindings",
+                "guardduty:CreateThreatIntelSet",
+                "guardduty:DeclineInvitations",
+                "guardduty:DeleteDetector",
+                "guardduty:DeleteFilter",
+                "guardduty:DeleteInvitations",
+                "guardduty:DeleteIPSet",
+                "guardduty:DeleteMembers",
+                "guardduty:DeletePublishingDestination",
+                "guardduty:DeleteThreatIntelSet",
+                "guardduty:DisassociateFromMasterAccount",
+                "guardduty:DisassociateMembers",
+                "guardduty:InviteMembers",
+                "guardduty:StartMonitoringMembers",
+                "guardduty:StopMonitoringMembers",
+                "guardduty:TagResource",
+                "guardduty:UnarchiveFindings",
+                "guardduty:UntagResource",
+                "guardduty:UpdateDetector",
+                "guardduty:UpdateFilter",
+                "guardduty:UpdateFindingsFeedback",
+                "guardduty:UpdateIPSet",
+                "guardduty:UpdatePublishingDestination",
+                "guardduty:UpdateThreatIntelSet"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "macie2:DeleteMember",
+                "macie2:DisableMacie",
+                "macie2:DisableOrganizationAdminAccount",
+                "macie2:DisassociateFromAdministratorAccount",
+                "macie2:DisassociateMember",
+                "macie2:UpdateMacieSession",
+                "macie2:UpdateMemberSession"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalARN": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*/AWSReservedSSO_SuperAdministratorAccess_*"
+                }
+            }
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "access-analyzer:ApplyArchiveRule",
+                "access-analyzer:CreateArchiveRule",
+                "access-analyzer:DeleteAnalyzer",
+                "access-analyzer:DeleteArchiveRule",
+                "access-analyzer:UpdateArchiveRule",
+                "access-analyzer:UpdateFindings"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "securityhub:DeleteInvitations",
+                "securityhub:BatchDisableStandards",
+                "securityhub:DeleteInvitations",
+                "securityhub:DeleteActionTarget",
+                "securityhub:DeleteInsight",
+                "securityhub:DeleteInvitations",
+                "securityhub:TagResource",
+                "securityhub:UntagResource",
+                "securityhub:UpdateStandardsControl",
+                "securityhub:UpdateSecurityHubConfiguration",
+                "securityhub:UpdateFindingAggregator",
+                "securityhub:UpdateOrganizationConfiguration",
+                "securityhub:DisableSecurityHub",
+                "securityhub:DisassociateFromMasterAccount",
+                "securityhub:DeleteMembers",
+                "securityhub:DisassociateMembers",
+                "securityhub:DisableImportFindingsForProduct"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalARN": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*/AWSReservedSSO_SuperAdministratorAccess_*"
+                }
+            }
+        },
+        {
+            "Effect": "Deny",
+            "Action": "iam:CreateAccessKey",
+            "Resource": "arn:aws:iam::*:root"
+        },
+        {
+            "Effect": "Deny",
+            "NotAction": [
+                "s3:GetBucketPolicy",
+                "s3:PutBucketPolicy",
+                "s3:DeleteBucketPolicy"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnLike": {
+                    "aws:PrincipalArn": "arn:aws:iam::*:root"
+                }
+            }
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "organizations:LeaveOrganization"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "account:PutContactInformation",
+                "account:PutChallengeQuestions",
+                "account:PutAlternateContact",
+                "account:DeleteAlternateContact",
+                "account:CloseAccount",
+                "billing:UpdateBillingPreferences",
+                "billing:PutContractInformation",
+                "billing:UpdateIAMAccessPreference",
+                "invoicing:PutInvoiceEmailDeliveryPreferences",
+                "payments:DeletePaymentInstrument",
+                "payments:UpdatePaymentPreferences",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:PutTaxInheritance"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalARN": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*/AWSReservedSSO_SuperAdministratorAccess_*"
+                }
+            }
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:Unsubscribe",
+                "aws-marketplace:CreatePrivateMarketplaceRequests",
+                "aws-marketplace:AssociateProductsWithPrivateMarketplace",
+                "aws-marketplace:DisassociateProductsFromPrivateMarketplace"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*/AWSReservedSSO_SuperAdministratorAccess_*"
+                }
+            }
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "account:EnableRegion",
+                "account:DisableRegion"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalARN": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*/AWSReservedSSO_SuperAdministratorAccess_*"
+                }
+            }
+        }
+    ]
+}

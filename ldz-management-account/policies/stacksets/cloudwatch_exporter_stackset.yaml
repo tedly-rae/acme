@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CloudWatch Exporter Role and Policy
+
+Parameters:
+  SharedServicesAccountId:
+    Type: String
+    Description: ID of the shared services account
+
+Resources:
+  CloudWatchExporterRole:
+    Type: "AWS::IAM::Role"
+    Properties:
+      RoleName: "CloudWatchExporterRole"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Principal:
+              AWS: !Sub "arn:aws:iam::${SharedServicesAccountId}:root"
+            Action: "sts:AssumeRole"
+
+  CloudWatchExporterPolicy:
+    Type: "AWS::IAM::Policy"
+    Properties:
+      PolicyName: "CloudWatchExporterPolicy"
+      Roles:
+        - !Ref CloudWatchExporterRole
+      PolicyDocument: 
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Action:
+              - "cloudwatch:GetMetricData"
+              - "cloudwatch:ListMetrics"
+              - "cloudwatch:GetMetricStatistics"
+              - "cloudwatch:DescribeAlarms"
+              - "cloudwatch:GetDashboard"
+              - "tag:GetResources"
+              - "tag:GetTagKeys"
+              - "tag:GetTagValues"
+            Resource: "*"
