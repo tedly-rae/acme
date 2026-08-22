@@ -1,0 +1,4 @@
+pipelines:
+  branches:
+    ldz-dc:
+      import: pipeline-templates:dev:iac-v2-pipeline

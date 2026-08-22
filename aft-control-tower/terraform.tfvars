@@ -1,0 +1,7 @@
+ct_management_account_id    = "111111111111"
+log_archive_account_id      = "222222222222"
+audit_account_id            = "333333333333"
+aft_management_account_id   = "444444444444"
+bitbucket_username          = "acme-software"
+ct_home_region              = "ap-southeast-1"
+tf_backend_secondary_region = "ap-southeast-5"
