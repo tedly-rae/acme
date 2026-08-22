@@ -1,0 +1,77 @@
+## Auto generated providers.tf ##
+## Updated on: {{ timestamp }} ##
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.80.0"
+      configuration_aliases = [
+        aws.sharedsvc_account,
+        aws.dr_sharedsvc_account,
+        aws.digio_prod_account,
+        aws.digio_dr_account
+      ]
+    }
+  }
+
+  required_version = ">= 0.15.1"
+}
+
+provider "aws" {
+  alias  = "digio_prod_account"
+  region = "{{ provider_region }}"
+  assume_role {
+    role_arn    = "{{ target_admin_role_arn }}"
+  }
+  default_tags {
+    tags = {
+      managed_by                  = "AFT"
+    }
+  }
+}
+
+provider "aws" {
+  alias  = "digio_dr_account"
+  region = "{{ provider_dr_region }}"
+  assume_role {
+    role_arn    = "{{ target_admin_role_arn }}"
+  }
+  default_tags {
+    tags = {
+      managed_by                  = "AFT"
+    }
+  }
+}
+
+provider "aws" {
+  alias  = "network_account"
+  region = "{{ provider_region }}"
+  assume_role {
+    role_arn    = "arn:aws:iam::{{ network_account_id }}:role/AWSAFTExecution"
+  }
+}
+
+provider "aws" {
+  alias  = "dr_network_account"
+  region = "{{ provider_dr_region }}"
+  assume_role {
+    role_arn    = "arn:aws:iam::{{ network_account_id }}:role/AWSAFTExecution"
+  }
+}
+
+provider "aws" {
+  alias  = "sharedsvc_account"
+  region = "{{ provider_region }}"
+  assume_role {
+    role_arn    = "arn:aws:iam::{{ sharedsvc_account_id }}:role/AWSAFTExecution"
+  }
+}
+
+provider "aws" {
+  alias  = "dr_sharedsvc_account"
+  region = "{{ provider_dr_region }}"
+  assume_role {
+    role_arn    = "arn:aws:iam::{{ sharedsvc_account_id }}:role/AWSAFTExecution"
+  }
+}
